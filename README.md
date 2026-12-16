@@ -1,5 +1,5 @@
 # 🏡 Asheville Airbnb Listings Analysis
-**Tools Used:** SQL (MySQL) · Excel · Python (for cleaning)
+**Tools Used:** SQL (MySQL) · Excel · Python (pandas, for cleaning)
 
 ---
 
@@ -78,7 +78,7 @@ Key techniques: **CTEs**, **window functions** (`ROW_NUMBER`, `DENSE_RANK`, `COU
 Used for data exploration, **PivotTables**, and building the **dashboard** summarizing pricing, host activity, and reviews.
 
 ### 🐍 Python
-Used for one cleaning step: `CleaningCharacters.py` uses Python's built-in `re` module to strip characters that MySQL could not import (see below). No external libraries are required.
+Used for one cleaning step: `CleaningCharacters.py` uses **pandas** to strip characters that MySQL could not import (see below). Requires `pip install pandas`.
 
 ---
 
@@ -106,7 +106,7 @@ The cleaned `listings.csv` file **could not be loaded into MySQL Workbench** bec
 MySQL threw an encoding error ("incorrect string value") when reading the file, preventing full table creation.
 
 ### Solution:
-A **Python script** (`CleaningCharacters.py`) reads the file line by line and uses a regular expression to remove every character outside the standard printable ASCII range, then saves the result as `Listing-Analysis-Clean2.csv`.
+A **Python script** (`CleaningCharacters.py`) loads the file with pandas, reading every column as text so prices, dates and IDs keep their exact format. It uses a vectorized regular expression (`str.replace`) to remove every character outside the standard printable ASCII range from each column, reports how many values changed (64 listing names and 4 host names), checks that the row and column counts are unchanged and no non-ASCII characters remain, then saves the result as `Listing-Analysis-Clean2.csv`.
 
 ### Outcome:
 - The cleaned dataset imported **without errors**.
